@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selat Bali · Kelompok 2 OSPAN</title>
+<style>
+  html, body {margin: 0; height: 100%; font-family: "Source Sans Pro", system-ui, sans-serif;}
+  body {display: flex; flex-direction: column; background: #0b2545;}
+  header {color: #fff; padding: .5rem 1rem; display: flex; gap: 1rem; align-items: baseline;
+          flex-wrap: wrap; font-size: .9rem;}
+  header b {font-size: 1.05rem;}
+  header a {color: #a9cdf5; margin-left: auto;}
+  #pesan {color: #dce9f8; padding: .4rem 1rem; font-size: .85rem; background: #15335a;}
+  iframe {flex: 1; width: 100%; border: 0; background: #fff;}
+</style>
+</head>
+<body>
+<header>
+  <b>Selat Bali: upwelling, mixing pasut, atau keduanya?</b>
+  <span>Kelompok 2 · OSPAN FITB ITB</span>
+  <a href="https://github.com/fitriaprrr11-max/ospan-kelompok2-selat-bali">Repositori kode &amp; data</a>
+  <a href="https://ospan-kelompok2-selat-bali.streamlit.app" target="_blank" rel="noopener">Buka di tab baru</a>
+</header>
+<div id="pesan">Dashboard sedang dimuat. Jika lama tidak dibuka, server perlu bangun dulu (sekitar 1 menit);
+  bila muncul tombol "Yes, get this app back up", klik tombol itu.</div>
+<iframe src="https://ospan-kelompok2-selat-bali.streamlit.app/?embed=true&embed_options=show_toolbar"
+        title="Dashboard Selat Bali" allow="fullscreen"
+        onload="document.getElementById('pesan').style.display='none'"></iframe>
+</body>
+</html>
