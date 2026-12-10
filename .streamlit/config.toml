@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#1b64be"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f6fb"
+textColor = "#14233a"
+baseRadius = "0.6rem"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+
+[theme.sidebar]
+backgroundColor = "#0b2545"
+secondaryBackgroundColor = "#15335a"
+textColor = "#eef4fb"
+primaryColor = "#6aabf1"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

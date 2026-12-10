@@ -1,0 +1,33 @@
+zona,variabel,pita,persen
+utara (sempit),sst,"~14,8 hari (13–17)",2.0
+utara (sempit),sst,musiman (120–400),70.2
+utara (sempit),sst,antartahun (>400),11.1
+utara (sempit),sst,lainnya,16.7
+utara (sempit),log10_chl,"~14,8 hari (13–17)",10.1
+utara (sempit),log10_chl,musiman (120–400),13.3
+utara (sempit),log10_chl,antartahun (>400),1.9
+utara (sempit),log10_chl,lainnya,74.7
+tengah,sst,"~14,8 hari (13–17)",1.5
+tengah,sst,musiman (120–400),75.9
+tengah,sst,antartahun (>400),11.8
+tengah,sst,lainnya,10.8
+tengah,log10_chl,"~14,8 hari (13–17)",7.5
+tengah,log10_chl,musiman (120–400),33.4
+tengah,log10_chl,antartahun (>400),3.2
+tengah,log10_chl,lainnya,55.9
+selatan (mulut),sst,"~14,8 hari (13–17)",1.2
+selatan (mulut),sst,musiman (120–400),75.2
+selatan (mulut),sst,antartahun (>400),14.7
+selatan (mulut),sst,lainnya,8.9
+selatan (mulut),log10_chl,"~14,8 hari (13–17)",3.2
+selatan (mulut),log10_chl,musiman (120–400),38.1
+selatan (mulut),log10_chl,antartahun (>400),6.4
+selatan (mulut),log10_chl,lainnya,52.3
+laut terbuka,sst,"~14,8 hari (13–17)",0.9
+laut terbuka,sst,musiman (120–400),75.2
+laut terbuka,sst,antartahun (>400),15.2
+laut terbuka,sst,lainnya,8.8
+laut terbuka,log10_chl,"~14,8 hari (13–17)",5.5
+laut terbuka,log10_chl,musiman (120–400),28.1
+laut terbuka,log10_chl,antartahun (>400),11.4
+laut terbuka,log10_chl,lainnya,55.0

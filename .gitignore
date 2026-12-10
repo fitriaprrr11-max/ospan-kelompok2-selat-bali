@@ -1,4 +1,4 @@
-# Byte-compiled / optimized / DLL files
+﻿# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
 *$py.class
@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- dashboard
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+# data sintetis dan berkas cadangan tidak ikut diunggah
+data_contoh/
+scripts/app_dashboard_*.py
+konten/*_lama.md
+konten/ringkasan_tabel.md
+

@@ -1,0 +1,49 @@
+zona,variabel,periode,daya,ambang95,signifikan,r1,hari_diisi
+utara (sempit),sst,"14,8 hari",1.16895,1.93443,False,0.958,2
+utara (sempit),sst,semi-tahunan,79.6194,111.852,False,0.958,2
+utara (sempit),sst,tahunan,227.645,157.574,True,0.958,2
+utara (sempit),sst_anom,"14,8 hari",1.16897,1.92221,False,0.88,2
+utara (sempit),sst_anom,semi-tahunan,6.45052,21.1421,False,0.88,2
+utara (sempit),sst_anom,tahunan,39.5015,22.2797,True,0.88,2
+utara (sempit),log10_chl,"14,8 hari",0.0345741,0.176268,False,0.747,0
+utara (sempit),log10_chl,semi-tahunan,0.000939022,0.281745,False,0.747,0
+utara (sempit),log10_chl,tahunan,2.65977,0.273132,True,0.747,0
+utara (sempit),log10_chl_anom,"14,8 hari",0.106877,0.111168,False,0.43,0
+utara (sempit),log10_chl_anom,semi-tahunan,2.9758e-05,0.0933904,False,0.43,0
+utara (sempit),log10_chl_anom,tahunan,2.82633e-05,0.104782,False,0.43,0
+tengah,sst,"14,8 hari",1.79557,2.3135,False,0.977,2
+tengah,sst,semi-tahunan,64.6912,235.91,False,0.977,2
+tengah,sst,tahunan,608.692,487.033,True,0.977,2
+tengah,sst_anom,"14,8 hari",1.79564,2.00633,False,0.922,2
+tengah,sst_anom,semi-tahunan,22.5668,46.6102,False,0.922,2
+tengah,sst_anom,tahunan,55.249,52.5794,True,0.922,2
+tengah,log10_chl,"14,8 hari",0.258658,0.188143,True,0.762,0
+tengah,log10_chl,semi-tahunan,2.07811,0.50075,True,0.762,0
+tengah,log10_chl,tahunan,3.76745,0.469438,True,0.762,0
+tengah,log10_chl_anom,"14,8 hari",0.192366,0.125074,True,0.667,0
+tengah,log10_chl_anom,semi-tahunan,0.00323164,0.239134,False,0.667,0
+tengah,log10_chl_anom,tahunan,0.0173423,0.22803,False,0.667,0
+selatan (mulut),sst,"14,8 hari",3.29389,2.46283,True,0.982,2
+selatan (mulut),sst,semi-tahunan,75.9283,286.366,False,0.982,2
+selatan (mulut),sst,tahunan,828.53,696.179,True,0.982,2
+selatan (mulut),sst_anom,"14,8 hari",3.29417,1.85927,True,0.94,2
+selatan (mulut),sst_anom,semi-tahunan,27.447,66.0541,False,0.94,2
+selatan (mulut),sst_anom,tahunan,69.111,80.1933,False,0.94,2
+selatan (mulut),log10_chl,"14,8 hari",0.293513,0.52295,False,0.869,0
+selatan (mulut),log10_chl,semi-tahunan,1.31841,2.90293,False,0.869,0
+selatan (mulut),log10_chl,tahunan,20.9562,2.76555,True,0.869,0
+selatan (mulut),log10_chl_anom,"14,8 hari",0.196383,0.280778,False,0.787,0
+selatan (mulut),log10_chl_anom,semi-tahunan,0.00474825,1.10739,False,0.787,0
+selatan (mulut),log10_chl_anom,tahunan,0.00994574,0.863399,False,0.787,0
+laut terbuka,sst,"14,8 hari",1.91446,2.23363,False,0.984,2
+laut terbuka,sst,semi-tahunan,130.091,272.368,False,0.984,2
+laut terbuka,sst,tahunan,827.91,712.236,True,0.984,2
+laut terbuka,sst_anom,"14,8 hari",1.91447,1.52957,True,0.946,2
+laut terbuka,sst_anom,semi-tahunan,12.9871,64.1879,False,0.946,2
+laut terbuka,sst_anom,tahunan,75.7562,81.1671,False,0.946,2
+laut terbuka,log10_chl,"14,8 hari",0.105763,0.700356,False,0.822,0
+laut terbuka,log10_chl,semi-tahunan,0.941118,2.913,False,0.822,0
+laut terbuka,log10_chl,tahunan,25.9844,3.35099,True,0.822,0
+laut terbuka,log10_chl_anom,"14,8 hari",0.0295084,0.55667,False,0.747,0
+laut terbuka,log10_chl_anom,semi-tahunan,0.0416136,1.47835,False,0.747,0
+laut terbuka,log10_chl_anom,tahunan,0.0132361,1.20875,False,0.747,0

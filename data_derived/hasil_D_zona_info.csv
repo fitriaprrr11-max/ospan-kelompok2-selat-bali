@@ -1,0 +1,9 @@
+zona,variabel,lon_pusat,lat_pusat,n_piksel,persen_nan,dekat_pantai
+utara (sempit),sst,114.4257,-8.1486,21,0.1,
+utara (sempit),log10_chl,114.3958,-8.1875,1,85.5,True
+tengah,sst,114.52,-8.42,29,0.1,
+tengah,log10_chl,114.5208,-8.4167,6,45.4,True
+selatan (mulut),sst,114.65,-8.75,29,0.1,
+selatan (mulut),log10_chl,114.6458,-8.75,6,44.1,True
+laut terbuka,sst,114.75,-9.3989,28,0.1,
+laut terbuka,log10_chl,114.75,-9.4167,4,43.3,False

@@ -1,0 +1,8 @@
+streamlit>=1.36
+xarray
+h5netcdf
+pandas
+numpy
+plotly>=5.24
+h5py
+pillow

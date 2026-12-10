@@ -1,0 +1,8 @@
+kode,besaran,prediksi_teks,min,max,satuan,pj,penjelasan
+P1,Transpor Ekman musim timur (Jun–Sep),"1,8–3,5 m²/s ke selatan (menjauhi pantai)",1.8,3.5,m² s⁻¹,C,
+P2a,log₁₀(h/U³) bagian sempit utara,"h/U³ ≈ 10–50 (log₁₀ ≈ 1–1,7)",1.0,1.7,log₁₀ m⁻² s³,B,
+P2b,log₁₀(h/U³) mulut selatan,"log₁₀ ≈ 3–4",3.0,4.0,log₁₀ m⁻² s³,B,
+P3,Penurunan log₁₀(h/U³) dari neap ke spring,"turun ≈ 0,5–0,9; front ke perairan lebih dalam saat spring",0.5,0.9,log₁₀ m⁻² s³,B,
+P4,Beda fase M₂ utara–selatan,"≈ 10–26° (bila merambat selatan → utara)",10,26,°,B,
+P5a,Anomali SST IOD+ minus IOD−,"negatif (lebih dingin saat IOD+); besar tidak diprediksi",,0,°C,"C, D",
+P5b,Anomali log₁₀ klorofil IOD+ minus IOD−,"positif (lebih subur saat IOD+); besar tidak diprediksi",0,,log₁₀ mg m⁻³,"C, D",
