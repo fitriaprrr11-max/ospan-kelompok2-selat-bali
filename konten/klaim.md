@@ -14,7 +14,8 @@ Transpor Ekman musim timur **{me} m²/s** menjauhi pantai setiap tahun, dan berb
 **Batas kesimpulan:**
 - Data lima tahun dengan satu tahun IOD negatif. Rata-rata DMI Jun–Nov 2022 (−0,34 °C) sedikit di atas ambang −0,4 °C, jadi C mengelompokkannya netral; kami memakai kelas acuan BoM (negatif). Dengan 2022 netral, kesimpulannya sama: IOD+ − netral di mulut selat −1,5 °C.
 - Sinyal 14,8 hari pada data satelit harian bisa sebagian semu (aliasing M₂): satelit mengamati sekali sehari pada jam yang hampir sama sehingga pasut M₂ tercuplik sebagai periode semu ≈ 14,8 hari, sama dengan siklus purnama–perbani. Karena itu bukti purnama–perbani di zona tengah dan utara bersifat pendukung, bukan pembuktian.
-- Klorofil bagian utara 74–99% tertutup awan; arus pasut FES2014 (grid 1/16°) tidak mewakili penuh bagian selat yang sempit; ambang front masih sementara.
+- Klorofil bagian utara 74–99% tertutup awan; arus pasut FES2014 (grid 1/16°) tidak mewakili penuh bagian selat yang sempit.
+- Ambang front log₁₀(h/U³) = 2,0 (h dalam m, U arus maksimum saat purnama dalam m/s) adalah pilihan kelompok untuk kriteria Simpson & Hunter (1974). Nilai kritis di literatur bergantung pada definisi U; sebagai pembanding, Tomczak (1996) memberi ≈ 2,5 untuk arus puncak di permukaan. Ambang bisa diubah di panel pengaturan untuk menguji kepekaan letak front.
 
 **Di mana teori sederhana gagal:** di mulut selatan, kriteria h/U³ dengan arus FES2014 memberi log₁₀(h/U³) ≈ 5,5, jauh di atas prediksi 3–4. Prediksi mengandaikan arus pasut di mulut selat ≈ 0,3 m/s, tetapi model memberi ≈ 0,09 m/s karena selat melebar; pangkat tiga pada U membuat selisih kecil pada arus menjadi besar pada indeks. Beda fase M₂ (27°) juga lebih besar dari teori gelombang bebas (13–18°), tanda gesekan dan pantulan yang tidak masuk teori sederhana.
 

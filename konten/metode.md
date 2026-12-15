@@ -21,6 +21,7 @@
 | PJ | Hasil |
 |---|---|
 | B | `hasil_B_harmonik.csv`, `hasil_B_mixing_hU3.nc`, `hasil_B_spring_neap.csv`, `hasil_B_fase_M2.csv` |
+| B | `scripts/12_prediksi_pasut.py` → `hasil_B_prediksi_pasut.csv` (prediksi UTide Benoa untuk residu; 68 konstituen, menjelaskan 94,6% varians, residu sb ≈ 5 cm) |
 | C | `hasil_C_ekman.nc`, `hasil_C_termoklin.nc`, `hasil_C_komposit_iod.csv` |
 | D | `hasil_D_*` (anomali, spektrum, varians, zona harian); `scripts/11_komposit.py` (komposit spring–neap dan IOD) |
 | D | `scripts/app_dashboard.py`, `scripts/peta_leaflet.py` (dashboard ini) |
@@ -33,6 +34,11 @@
 - Sinyal ≈ 14,8 hari pada data satelit harian bisa sebagian semu (aliasing M₂): pengamatan sekali sehari pada jam lintasan yang hampir tetap mencuplik pasut M₂ (12,42 jam) dan menghasilkan periode semu sekitar 14,8 hari, sama dengan siklus purnama–perbani.
 - Klasifikasi IOD 2022: rata-rata DMI Jun–Nov −0,34 °C, sedikit di atas ambang −0,4 °C, tetapi BoM menyatakan peristiwa IOD negatif berlangsung pada 2022. Dashboard memakai kelas acuan (2022 = IOD negatif); hasil dengan 2022 = netral ada di catatan Uji klaim.
 - Garis front di dekat pantai Bali, Nusa Penida, dan Lombok sebagian adalah efek perairan dangkal di tepi grid (h < 20 m), bukan front pasut terbuka.
+- Ambang front log₁₀(h/U³) = 2,0 adalah pilihan kelompok untuk kriteria Simpson & Hunter (1974); nilai kritis di literatur bergantung pada definisi U (Tomczak, 1996, memberi ≈ 2,5 untuk arus puncak di permukaan). Ambang bisa diubah di panel pengaturan.
+
+### Pustaka
+- Simpson, J. H. & Hunter, J. R. (1974). Fronts in the Irish Sea. *Nature*, 250, 404–406. https://doi.org/10.1038/250404a0
+- Tomczak, M. (1996). *Shelf and Coastal Oceanography*, Fig. 9.11. https://incois.gov.in/Tutor/ShelfCoast/notes/figures/fig9a11.html
 
 ### Pembagian kerja
 | Anggota | Peran |
