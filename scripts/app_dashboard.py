@@ -839,6 +839,11 @@ def nilai_data():
     fa = csv("fase")
     if fa is not None and "selisih_fase_deg" in fa.columns:
         out["P4"] = (float(fa["selisih_fase_deg"].iloc[0]), f"dari {FILES['fase']}")
+        if {"amp_utara_cm", "amp_selatan_cm"} <= set(fa.columns):
+            m2 = fa.iloc[0]
+            out["P4b"] = (float(m2["amp_utara_cm"] / m2["amp_selatan_cm"]),
+                          f"amplitudo M₂ FES2014 utara {angka_id(m2['amp_utara_cm'] / 100, 2)} m ÷ "
+                          f"selatan {angka_id(m2['amp_selatan_cm'] / 100, 2)} m, dari {FILES['fase']}")
 
     ki = csv("kiod")
     if ki is not None:
@@ -873,6 +878,8 @@ def panel_4():
         hi = r["max"] if pd.notna(r["max"]) else np.inf
         if nilai is None or not np.isfinite(nilai):
             data, selisih = "…", "…"
+        elif pd.isna(r["min"]) and pd.isna(r["max"]):     # tidak diprediksi di H3
+            data, selisih = angka_id(nilai, 2), "–"
         else:
             data = angka_id(nilai, 2)
             selisih = "sesuai" if lo <= nilai <= hi else angka_id(
