@@ -1,15 +1,15 @@
-**Jawaban singkat: …** *(tulis satu kalimat tegas: upwelling, mixing pasut, atau keduanya)*
+**Jawaban singkat: keduanya bekerja, tetapi angin musim timur jauh lebih menentukan. Arus pasang-surut hanya menambah sedikit kesuburan di bagian selat yang sempit.**
 
-Selat Bali punya dua "pompa" yang bisa mengangkat air dingin kaya makanan ikan. Pertama, angin musim timur mendorong air permukaan menjauhi pantai selatan sehingga air dari bawah naik. Kedua, arus pasang-surut yang kencang di bagian selat yang sempit mengaduk air dari dasar.
+Selat Bali punya dua "pompa" yang mengangkat air dingin kaya makanan ikan. Pertama, angin musim timur mendorong air permukaan menjauhi pantai selatan sehingga air dari bawah naik. Kedua, arus pasang-surut yang kencang di bagian selat yang sempit mengaduk air dari dasar.
 
-Di mulut selatan selat, suhu laut musim timur berbeda **{dsst} °C** dari musim barat, dan klorofil (tanda kesuburan) menjadi **{chl_kali} kali** lipat. Angin musim timur memindahkan air permukaan sekitar **{me} m² per detik**.
+Di mulut selatan selat, suhu laut musim timur **{dsst} °C** dibanding musim barat (minus berarti lebih dingin), dan klorofil (tanda kesuburan) menjadi **{chl_kali} kali** lipat. Angin musim timur memindahkan air permukaan sekitar **{me} m² per detik** menjauhi pantai, setiap tahun 2019–2023.
 
-Di bagian sempit, **{var14_utara}%** naik-turun suhu mengikuti irama purnama–perbani, dibanding **{var14_laut}%** di laut terbuka.
+Di bagian sempit, hanya **{var14_utara}%** naik-turun suhu mengikuti irama purnama–perbani, dibanding **{varmusim_utara}%** yang mengikuti musim.
 
-**Kapan sebaiknya melaut?** …
+**Kapan sebaiknya melaut?** Saat musim timur. Di mulut selatan, air subur sejak Mei sampai Oktober; di laut lepas, puncaknya Juli sampai Oktober. Desember sampai April, kesuburan hanya sekitar sepertiganya.
 
-**Dalam satu bulan, apa yang perlu diperhatikan?** …
+**Dalam satu bulan, apa yang perlu diperhatikan?** Saat purnama dan bulan mati, klorofil di bagian tengah dan utara selat naik sekitar 10–20%. Pengaruh ini kecil dibanding pengaruh musim, dan tidak terlihat di mulut selatan maupun laut lepas.
 
-**Layak menambah kapal tahun depan?** …
+**Layak menambah kapal tahun depan?** Tergantung IOD. Pada tahun IOD positif (2019 dan 2023), laut di selatan 1,6 °C lebih dingin dan klorofil di laut lepas dua kali lipat dibanding tahun biasa. Pantau prakiraan IOD dari BMKG sekitar Mei–Juni; tambah kapal hanya jika IOD positif diprakirakan.
 
-**Yang belum kami ketahui:** …
+**Yang belum kami ketahui:** hubungan langsung dengan hasil tangkapan lemuru, karena kami tidak memakai data tangkapan. Data hanya lima tahun tanpa tahun IOD negatif, dan klorofil di bagian utara sering tertutup awan.
