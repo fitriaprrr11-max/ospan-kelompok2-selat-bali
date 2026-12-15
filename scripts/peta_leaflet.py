@@ -141,14 +141,17 @@ const $=id=>document.getElementById(id);
 D.lapisan.forEach((l,i)=>$('lapisan').add(new Option(l.nama,i)));
 function gambar(){
  if(!D.lapisan.length){['lapisan','mode','waktu','putar','cdata'].forEach(i=>$(i).disabled=true);$('lapisan').add(new Option('Belum ada data'));legenda.getContainer().style.display='none';return;}
- const l=D.lapisan[$('lapisan').value], adaWaktu=l.bulan.length>0;
- $('mode').disabled=!adaWaktu;
+ const l=D.lapisan[$('lapisan').value], adaWaktu=l.bulan.length>0, musiman=!adaWaktu&&!!l.rata;
+ [...$('mode').options].forEach(o=>o.disabled=musiman&&!(o.value in l.rata));
+ if(musiman&&!($('mode').value in l.rata))$('mode').value='timur';
+ $('mode').disabled=!adaWaktu&&!musiman;
  const bulanan=adaWaktu&&$('mode').value==='bulan';
+ if(!bulanan&&jalan)henti();
  $('waktu').disabled=$('putar').disabled=!bulanan;
  if(adaWaktu)$('waktu').max=l.bulan.length-1;
  const i=+$('waktu').value;
- const url=!adaWaktu?l.tetap:bulanan?l.gambar[i]:l.rata[$('mode').value];
- $('judulwaktu').textContent=bulanan?'Waktu '+l.bulan[i]+((l.kosong||[]).includes(i)?' · tidak ada data bulan ini':''):adaWaktu?'':'Tidak berubah terhadap waktu';
+ const url=musiman?l.rata[$('mode').value]:!adaWaktu?l.tetap:bulanan?l.gambar[i]:l.rata[$('mode').value];
+ $('judulwaktu').textContent=bulanan?'Waktu '+l.bulan[i]+((l.kosong||[]).includes(i)?' · tidak ada data bulan ini':''):musiman?'Data hanya tersedia sebagai rata-rata musim':adaWaktu?'':'Tidak berubah terhadap waktu';
  if(hamparan)peta.removeLayer(hamparan);
  hamparan=$('cdata').checked?L.imageOverlay(url,l.batas,{opacity:.8}).addTo(peta):null;
  $('satuan').textContent=l.satuan;

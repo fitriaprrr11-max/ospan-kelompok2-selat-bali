@@ -189,6 +189,7 @@ def sesuaikan_nc(nama, ds):
             "M_E": ds["ME_harian"].rename(time_harian="time"),
             "U10": ds["U10_harian"].rename(time_harian="time"),
             "M_peta": np.hypot(ds["Mx_klim_JJAS"], ds["My_klim_JJAS"]),
+            "M_peta_DJF": np.hypot(ds["Mx_klim_DJF"], ds["My_klim_DJF"]),
         })
     if "D20_klim_JJAS" in ds:                              # C: hanya D20 yang dipetakan
         ds = ds[["D20"]]
@@ -200,7 +201,10 @@ def _load_nc(path_str, mtime):
     ds = sesuaikan_nc(Path(path_str).name, xr.open_dataset(path_str, engine="h5netcdf").load())
     # rata-rata bulanan bila deret waktunya rapat (mis. ERA5 6-jaman), supaya peta ringan
     if "time" in ds.dims and ds.sizes["time"] > 120:
-        ds = ds.resample(time="MS").mean()
+        # hanya variabel yang punya sumbu waktu; peta klimatologi jangan disalin ke tiap bulan
+        berwaktu = [v for v in ds.data_vars if "time" in ds[v].dims]
+        lain = [v for v in ds.data_vars if v not in berwaktu]
+        ds = xr.merge([ds[berwaktu].resample(time="MS").mean(), ds[lain]])
     return ds
 
 
@@ -552,7 +556,7 @@ LAYER = {
     "Klorofil-a, log₁₀ (mg m⁻³)": ("chl", "chl", "log₁₀ mg m⁻³", "algae", False),
     "Anomali log₁₀ klorofil-a": ("chl", "chl_anom", "log₁₀ mg m⁻³", DIVERGEN, True),
     "Indeks mixing log₁₀(h/U³)": ("hu3", "hu3", "log₁₀ m⁻² s³", "Viridis_r", False),
-    "Transpor Ekman |M|, rata-rata Jun–Sep": ("ekman", "ME_peta", "m² s⁻¹", "Blues", False),
+    "Transpor Ekman |M| (rata-rata musim)": ("ekman", "ME_peta", "m² s⁻¹", "Blues", False),
     "Kedalaman termoklin D20": ("termoklin", "D20", "m", "Blues", False),
 }
 NAMA_BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
@@ -588,6 +592,14 @@ def data_lapisan(folder, cap_waktu):
             item["rata"] = {k: pl.gambar(x.values, lut, vmin, vmax) for k, x in rata.items()}
         else:
             item["tetap"] = pl.gambar(v, lut, vmin, vmax)
+            barat = nc(key)[da.name + "_DJF"] if da.name + "_DJF" in nc(key) else None
+            if barat is not None:                       # peta musiman tanpa deret bulanan
+                b = barat.transpose("lat", "lon").sortby("lat").sortby("lon").values
+                vmax = float(np.nanpercentile(np.concatenate([v.ravel(), b.ravel()]), 99))
+                vmin = float(np.nanpercentile(np.concatenate([v.ravel(), b.ravel()]), 1))
+                item.update(vmin=angka_id(vmin, 2), vtengah=angka_id((vmin + vmax) / 2, 2),
+                            vmax=angka_id(vmax, 2),
+                            rata={"timur": pl.gambar(v, lut, vmin, vmax), "barat": pl.gambar(b, lut, vmin, vmax)})
         lon, lat = da["lon"].values, da["lat"].values
         dx, dy = (lon[1] - lon[0]) / 2, (lat[1] - lat[0]) / 2
         item["batas"] = [[float(lat[0] - dy), float(lon[0] - dx)], [float(lat[-1] + dy), float(lon[-1] + dx)]]
