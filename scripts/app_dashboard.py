@@ -73,7 +73,7 @@ VAR = {
     "chl": "log10_chl", "chl_anom": "log10_chl_anom",
     "hu3": "log10_hU3", "hu3_spring": "log10_hU3_spring", "hu3_neap": "log10_hU3_neap",
     "U": "U", "h": "h",
-    "ME": "M_E", "U10": "U10", "D20": "D20",
+    "ME": "M_E", "ME_peta": "M_peta", "U10": "U10", "D20": "D20",
     "sn_indeks": "indeks", "d1": "sea_level_m", "pred": "pred_m",
     "harm_nama": "Name", "harm_amp": "A",
 }
@@ -173,9 +173,31 @@ def p(key):
     return DATA / FILES[key]
 
 
+def sesuaikan_nc(nama, ds):
+    """Ubah keluaran B/C yang bentuknya berbeda ke nama variabel yang dibaca dashboard."""
+    if "log10_hU3_spring_a" in ds:                      # B: metode a (log10 h/U³)
+        ds = ds.rename({"log10_hU3_spring_a": "log10_hU3_spring", "log10_hU3_neap_a": "log10_hU3_neap",
+                        "depth_m": "h"})
+        ds["U"] = (ds["h"] / 10 ** ds["log10_hU3_spring"]) ** (1 / 3)   # arus purnama dari h/U³
+        ds["log10_hU3"] = ds["log10_hU3_spring"].assign_attrs(catatan="B tidak menyimpan nilai rata-rata; "
+                                                               "dipakai nilai purnama")
+        faktor = int(np.ceil(max(ds.sizes["lat"], ds.sizes["lon"]) / 250))
+        if faktor > 1:                                     # 900×750 sel terlalu berat untuk peta
+            ds = ds.coarsen(lat=faktor, lon=faktor, boundary="trim").mean()
+    if "ME_harian" in ds:                                  # C: transpor Ekman per segmen pantai
+        ds = xr.Dataset({
+            "M_E": ds["ME_harian"].rename(time_harian="time"),
+            "U10": ds["U10_harian"].rename(time_harian="time"),
+            "M_peta": np.hypot(ds["Mx_klim_JJAS"], ds["My_klim_JJAS"]),
+        })
+    if "D20_klim_JJAS" in ds:                              # C: hanya D20 yang dipetakan
+        ds = ds[["D20"]]
+    return ds
+
+
 @st.cache_resource(show_spinner=False)
 def _load_nc(path_str, mtime):
-    ds = xr.open_dataset(path_str, engine="h5netcdf").load()
+    ds = sesuaikan_nc(Path(path_str).name, xr.open_dataset(path_str, engine="h5netcdf").load())
     # rata-rata bulanan bila deret waktunya rapat (mis. ERA5 6-jaman), supaya peta ringan
     if "time" in ds.dims and ds.sizes["time"] > 120:
         ds = ds.resample(time="MS").mean()
@@ -192,6 +214,14 @@ def nc(key):
 @st.cache_data(show_spinner=False)
 def _load_csv(path_str, mtime):
     df = pd.read_csv(path_str)
+    # penyesuai format berkas asli B
+    if "indeks_sn_z" in df.columns:
+        df = df.rename(columns={"date": "time", "indeks_sn_z": "indeks"})
+    if "konstituen" in df.columns and "amplitudo_m" in df.columns:
+        df = df.rename(columns={"konstituen": "Name", "amplitudo_m": "A", "fase_g_deg": "g"})
+    if "beda_fase_utara_minus_selatan_deg" in df.columns:
+        df = df.sort_values("konstituen", key=lambda k: k != "M2")
+        df.insert(0, "selisih_fase_deg", df["beda_fase_utara_minus_selatan_deg"])
     for kol in ("time", "date"):
         if kol in df.columns:
             df[kol] = pd.to_datetime(df[kol], utc=True).dt.tz_localize(None)
@@ -522,7 +552,7 @@ LAYER = {
     "Klorofil-a, log₁₀ (mg m⁻³)": ("chl", "chl", "log₁₀ mg m⁻³", "algae", False),
     "Anomali log₁₀ klorofil-a": ("chl", "chl_anom", "log₁₀ mg m⁻³", DIVERGEN, True),
     "Indeks mixing log₁₀(h/U³)": ("hu3", "hu3", "log₁₀ m⁻² s³", "Viridis_r", False),
-    "Transpor Ekman M_E": ("ekman", "ME", "m² s⁻¹", DIVERGEN, True),
+    "Transpor Ekman |M|, rata-rata Jun–Sep": ("ekman", "ME_peta", "m² s⁻¹", "Blues", False),
     "Kedalaman termoklin D20": ("termoklin", "D20", "m", "Blues", False),
 }
 NAMA_BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
@@ -572,6 +602,8 @@ def data_front():
     for vk, putus, nm in [("hu3", None, "front rata-rata"), ("hu3_spring", "8 6", "front purnama"),
                           ("hu3_neap", "2 6", "front perbani")]:
         h = var(hu, vk)
+        if vk == "hu3" and h is not None and "catatan" in h.attrs:
+            continue
         if h is not None:
             h = h.transpose("lat", "lon")
             hasil.append({"nama": nm, "putus": putus,
@@ -772,7 +804,8 @@ def nilai_data():
     me = var(nc("ekman"), "ME")
     if me is not None:
         v = float(rata_bulan(me, BULAN_TIMUR).mean(skipna=True))
-        out["P1"] = (abs(v), f"rata-rata Jun–Sep seluruh sel valid; tanda asli {v:+.2f}")
+        tempat = "dua segmen pantai selatan Jawa Timur dan Bali" if "segmen" in me.dims else "seluruh sel valid"
+        out["P1"] = (abs(v), f"rata-rata Jun–Sep {tempat}; tanda asli {v:+.2f}")
 
     hu = nc("hu3")
     h = var(hu, "hu3")
@@ -780,7 +813,10 @@ def nilai_data():
         for kode, zona in [("P2a", "utara (sempit)"), ("P2b", "selatan (mulut)")]:
             nilai, ko = titik_valid(h, *ZONA[zona])
             if nilai is not None:
-                out[kode] = (float(nilai), f"sel valid terdekat {ko[0]:.3f}° BT, {ko[1]:.3f}°")
+                cat = f"sel valid terdekat {ko[0]:.3f}° BT, {ko[1]:.3f}°"
+                if "catatan" in h.attrs:
+                    cat += "; nilai saat purnama (B tidak menyimpan nilai rata-rata)"
+                out[kode] = (float(nilai), cat)
     hs, hn = var(hu, "hu3_spring"), var(hu, "hu3_neap")
     if hs is not None and hn is not None:
         out["P3"] = (float((hn - hs).mean(skipna=True)), "rata-rata (neap − spring) seluruh sel")
@@ -797,6 +833,11 @@ def nilai_data():
             neg = d[d["kelompok"] == "negatif"]["rata2"].mean()
             if np.isfinite(pos) and np.isfinite(neg):
                 out[kode] = (float(pos - neg), "IOD+ − IOD−, rata-rata semua zona")
+            elif np.isfinite(pos):
+                net = d[d["kelompok"] == "netral"]["rata2"].mean()
+                if np.isfinite(net):
+                    out[kode] = (float(pos - net), "IOD+ − netral, rata-rata semua zona; tidak ada "
+                                 "tahun IOD− 2019–2023 menurut hasil C (2022 netral)")
     return out
 
 
@@ -872,7 +913,7 @@ def panel_5():
             st.plotly_chart(grafik_komposit(ks, "sst_anom", "", 340), use_container_width=True)
     ki = csv("kiod")
     if ki is not None:
-        with st.expander("Komposit IOD positif vs negatif"):
+        with st.expander("Komposit tahun IOD"):
             for kolom, v in zip(st.columns(2), sorted(ki["variabel"].unique())):
                 kolom.plotly_chart(grafik_komposit(ki, v, v, 320), use_container_width=True)
             st.caption("Jumlah tahun per kelompok kecil (2019–2023), hasilnya bersifat indikatif.")

@@ -1,0 +1,17 @@
+zona,variabel,kelompok,rata2,sb,n,selisih,p_nilai
+laut terbuka,sst_anom,spring,0.065,0.8859,651,0.055,0.2627
+laut terbuka,sst_anom,neap,0.01,0.8862,652,0.055,0.2627
+laut terbuka,log10_chl_anom,spring,-0.0257,0.3362,360,-0.0091,0.7158
+laut terbuka,log10_chl_anom,neap,-0.0166,0.3383,370,-0.0091,0.7158
+selatan (mulut),sst_anom,spring,0.0754,0.888,651,0.0884,0.0693
+selatan (mulut),sst_anom,neap,-0.013,0.8691,652,0.0884,0.0693
+selatan (mulut),log10_chl_anom,spring,-0.0123,0.2544,346,-0.0296,0.1224
+selatan (mulut),log10_chl_anom,neap,0.0173,0.2601,374,-0.0296,0.1224
+tengah,sst_anom,spring,0.031,0.7646,651,0.0116,0.7813
+tengah,sst_anom,neap,0.0194,0.7423,652,0.0116,0.7813
+tengah,log10_chl_anom,spring,0.0272,0.1652,345,0.0466,0.0001
+tengah,log10_chl_anom,neap,-0.0194,0.1474,354,0.0466,0.0001
+utara (sempit),sst_anom,spring,0.0198,0.593,651,0.0057,0.8577
+utara (sempit),sst_anom,neap,0.0141,0.5599,652,0.0057,0.8577
+utara (sempit),log10_chl_anom,spring,0.0389,0.2036,86,0.0793,0.0029
+utara (sempit),log10_chl_anom,neap,-0.0403,0.1445,93,0.0793,0.0029
