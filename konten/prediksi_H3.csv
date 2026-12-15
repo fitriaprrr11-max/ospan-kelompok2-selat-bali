@@ -1,8 +1,8 @@
 kode,besaran,prediksi_teks,min,max,satuan,pj,penjelasan
-P1,Transpor Ekman musim timur (Jun–Sep),"1,8–3,5 m²/s ke selatan (menjauhi pantai)",1.8,3.5,m² s⁻¹,C,
-P2a,log₁₀(h/U³) bagian sempit utara,"h/U³ ≈ 10–50 (log₁₀ ≈ 1–1,7)",1.0,1.7,log₁₀ m⁻² s³,B,
-P2b,log₁₀(h/U³) mulut selatan,"log₁₀ ≈ 3–4",3.0,4.0,log₁₀ m⁻² s³,B,
-P3,Penurunan log₁₀(h/U³) dari neap ke spring,"turun ≈ 0,5–0,9; front ke perairan lebih dalam saat spring",0.5,0.9,log₁₀ m⁻² s³,B,
-P4,Beda fase M₂ utara–selatan,"≈ 10–26° (bila merambat selatan → utara)",10,26,°,B,
-P5a,Anomali SST IOD+ minus IOD−,"negatif (lebih dingin saat IOD+); besar tidak diprediksi",,0,°C,"C, D",
-P5b,Anomali log₁₀ klorofil IOD+ minus IOD−,"positif (lebih subur saat IOD+); besar tidak diprediksi",0,,log₁₀ mg m⁻³,"C, D",
+P1,Transpor Ekman musim timur (Jun–Sep),"1,8–3,5 m²/s ke selatan (menjauhi pantai)",1.8,3.5,m² s⁻¹,C,"Sesuai. Transpor Ekman Jun–Sep 1,9–3,0 m²/s di kedua segmen setiap tahun 2019–2023 (hasil C), di dalam rentang prediksi."
+P2a,log₁₀(h/U³) bagian sempit utara,"h/U³ ≈ 10–50 (log₁₀ ≈ 1–1,7)",1.0,1.7,log₁₀ m⁻² s³,B,"Sedikit di atas rentang (1,80 vs 1,0–1,7). Nilai yang tersedia adalah saat purnama (B tidak menyimpan rata-rata): h ≈ 53 m, U ≈ 1,1 m/s. Grid arus FES2014 (1/16° ≈ 7 km) lebih lebar dari bagian tersempit selat (≈ 2,5 km), sehingga arus terkuat teredam dan h/U³ sedikit terlalu besar."
+P2b,log₁₀(h/U³) mulut selatan,log₁₀ ≈ 3–4,3.0,4.0,log₁₀ m⁻² s³,B,"Meleset ke atas (5,50 vs 3–4). Di titik mulut selatan h ≈ 160 m, tetapi arus FES2014 hanya ≈ 0,09 m/s saat purnama. Prediksi mengandaikan arus ≈ 0,3 m/s; karena h/U³ memakai pangkat tiga, arus 3× lebih lemah menaikkan log₁₀ sekitar 1,5. Mulut selat lebar sehingga arus pasut di sana memang lemah."
+P3,Penurunan log₁₀(h/U³) dari neap ke spring,"turun ≈ 0,5–0,9; front ke perairan lebih dalam saat spring",0.5,0.9,log₁₀ m⁻² s³,B,"Meleset ke atas (1,57 vs 0,5–0,9). Selisih neap–spring ≈ 3·log₁₀[(M₂+S₂)/(M₂−S₂)]. Di Benoa S₂/M₂ ≈ 0,59, jauh lebih besar dari anggapan prediksi, sehingga arus perbani sangat lemah; dengan rasio ini teori memberi ≈ 1,8, dekat dengan hasil 1,57."
+P4,Beda fase M₂ utara–selatan,≈ 10–26° (bila merambat selatan → utara),10,26,°,B,"Sedikit di atas rentang (27° vs 10–26°). Perambatan gelombang pasut M₂ sepanjang alur selat (≈ 83 km, kedalaman rata-rata ≈ 285 m) memberi ≈ 18° (hasil B). Beda fase yang lebih besar menandakan gelombang melambat di ambang dangkal bagian utara (kedalaman efektif ≈ 145 m) dan oleh gesekan."
+P5a,Anomali SST IOD+ minus IOD−,negatif (lebih dingin saat IOD+); besar tidak diprediksi,,0,°C,"C, D","Sesuai tanda. Dihitung IOD+ (2019, 2023) − IOD− (2022), rata-rata Jun–Nov; 2022 memakai kelas acuan BoM (ambang DMI C memberi netral)."
+P5b,Anomali log₁₀ klorofil IOD+ minus IOD−,positif (lebih subur saat IOD+); besar tidak diprediksi,0,,log₁₀ mg m⁻³,"C, D",Sesuai tanda. Klorofil naik saat IOD+ di laut terbuka dan mulut selat; di bagian sempit hampir nol.

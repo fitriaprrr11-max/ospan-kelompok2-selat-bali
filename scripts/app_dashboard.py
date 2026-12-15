@@ -351,8 +351,10 @@ def grafik_spektrum(df, variabel, zona_list=None, tinggi=420):
                                      line=dict(dash="dot", width=1, color=WARNA_ZONA.get(z)), name=f"{z} · 95%",
                                      showlegend=False))
     for per, lab in [(14.77, "14,8 hari"), (182.6, "semi-tahunan"), (365.25, "tahunan")]:
-        fig.add_vline(x=per, line_dash="dash", line_color="gray",
-                      annotation_text=lab, annotation_position="top")
+        # anotasi di sumbu log ditulis dalam log10(x); vline dengan annotation_text merusak rentang sumbu
+        fig.add_vline(x=per, line_dash="dash", line_color="gray")
+        fig.add_annotation(x=np.log10(per), y=1, yref="paper", text=lab,
+                           showarrow=False, yanchor="bottom")
     fig.update_xaxes(type="log", title="Periode (hari)")
     fig.update_yaxes(type="log", title="Daya spektral")
     fig.update_layout(height=tinggi, margin=dict(l=10, r=10, t=30, b=10),
@@ -844,7 +846,8 @@ def nilai_data():
             pos = d[d["kelompok"] == "positif"]["rata2"].mean()
             neg = d[d["kelompok"] == "negatif"]["rata2"].mean()
             if np.isfinite(pos) and np.isfinite(neg):
-                out[kode] = (float(pos - neg), "IOD+ − IOD−, rata-rata semua zona")
+                out[kode] = (float(pos - neg), "IOD+ (2019, 2023) − IOD− (2022), rata-rata Jun–Nov "
+                             "semua zona. 2022 memakai kelas acuan BoM; menurut ambang DMI C, 2022 netral")
             elif np.isfinite(pos):
                 net = d[d["kelompok"] == "netral"]["rata2"].mean()
                 if np.isfinite(net):

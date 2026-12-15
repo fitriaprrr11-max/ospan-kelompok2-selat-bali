@@ -9,6 +9,9 @@ Variasi SST yang mengikuti musim di bagian sempit **{varmusim_utara}%**, sedangk
 Klorofil di zona tengah dan utara lebih tinggi saat purnama (sekitar +11% dan +20%), tetapi tidak berbeda di mulut selatan dan laut terbuka. SST tidak berubah nyata. Pola ini sesuai mixing pasut yang hanya kuat di bagian sempit (log₁₀ h/U³ sekitar 1,8 di utara dan 5,5 di mulut).
 
 ## 3 · Angin dan IOD
-Transpor Ekman musim timur **{me} m²/s** menjauhi pantai setiap tahun, dan berbalik arah pada musim barat. Pada tahun IOD positif, laut selatan lebih dingin sekitar 1,6 °C dan klorofil laut terbuka dua kali lipat, tetapi bagian sempit hampir tidak terpengaruh.
+Transpor Ekman musim timur **{me} m²/s** menjauhi pantai setiap tahun, dan berbalik arah pada musim barat. Dibanding tahun IOD negatif (2022), tahun IOD positif (2019, 2023) di mulut selat sekitar 1,9 °C lebih dingin dan klorofil laut terbuka sekitar 2,5 kali lipat, tetapi klorofil bagian sempit hampir tidak berubah.
 
-**Batas kesimpulan:** data lima tahun tanpa tahun IOD negatif; klorofil bagian utara 74–99% tertutup awan; arus pasut dihitung kasar dari elevasi; ambang front masih sementara.
+**Batas kesimpulan:**
+- Data lima tahun dengan satu tahun IOD negatif. Rata-rata DMI Jun–Nov 2022 (−0,34 °C) sedikit di atas ambang −0,4 °C, jadi C mengelompokkannya netral; kami memakai kelas acuan BoM (negatif). Dengan 2022 netral, kesimpulannya sama: IOD+ − netral di mulut selat −1,5 °C.
+- Sinyal 14,8 hari pada data satelit harian bisa sebagian semu (aliasing M₂): satelit mengamati sekali sehari pada jam yang hampir sama sehingga pasut M₂ tercuplik sebagai periode semu ≈ 14,8 hari, sama dengan siklus purnama–perbani. Karena itu bukti purnama–perbani di zona tengah dan utara bersifat pendukung, bukan pembuktian.
+- Klorofil bagian utara 74–99% tertutup awan; arus pasut FES2014 (grid 1/16°) tidak mewakili penuh bagian selat yang sempit; ambang front masih sementara.

@@ -56,20 +56,27 @@ pd.DataFrame(baris).to_csv(D / "hasil_D_komposit_spring_neap.csv", index=False)
 # --- 2. IOD ------------------------------------------------------------------
 iod = pd.read_csv(D / "hasil_C_komposit_iod.csv")
 iod = iod[iod["tipe"] == "tahun"].assign(tahun=lambda d: d["tahun"].astype(int))
-kelas = dict(zip(iod["tahun"], iod["kelas"]))
+# Kelas utama = kolom 'acuan' dari C (peristiwa IOD yang dinyatakan BoM) bila terisi,
+# selain itu kelas ambang DMI dari C. 2022: DMI Jun–Nov −0,34 (> −0,4) -> ambang "netral",
+# tetapi acuan "negatif". Versi ambang disimpan juga sebagai pembanding (dasar = "ambang").
+acuan = iod["acuan"].where(iod["acuan"].isin(["positif", "negatif"]), iod["kelas"])
+pilihan = {"acuan": dict(zip(iod["tahun"], acuan)), "ambang": dict(zip(iod["tahun"], iod["kelas"]))}
 jn = zona[zona["time"].dt.month.isin(BULAN_IOD)].copy()
 jn["tahun"] = jn["time"].dt.year
 per_tahun = jn.groupby(["zona", "tahun"])[VARIABEL].mean().reset_index()
-per_tahun["kelompok"] = per_tahun["tahun"].map(kelas)
-per_tahun = per_tahun.dropna(subset=["kelompok"])
 baris = []
-for (z, kel), g in per_tahun.groupby(["zona", "kelompok"]):
-    for v in VARIABEL:
-        x = g[v].dropna()
-        baris.append({"zona": z, "variabel": v, "kelompok": kel, "rata2": round(x.mean(), 4),
-                      "sb": round(x.std(), 4) if len(x) > 1 else np.nan, "n": len(x),
-                      "tahun": ",".join(str(t) for t in g.loc[x.index, "tahun"])})
-pd.DataFrame(baris).to_csv(D / "hasil_D_komposit_iod.csv", index=False)
+for dasar, kelas in pilihan.items():
+    pt = per_tahun.assign(kelompok=per_tahun["tahun"].map(kelas)).dropna(subset=["kelompok"])
+    for (z, kel), g in pt.groupby(["zona", "kelompok"]):
+        for v in VARIABEL:
+            x = g[v].dropna()
+            baris.append({"dasar": dasar, "zona": z, "variabel": v, "kelompok": kel,
+                          "rata2": round(x.mean(), 4), "sb": round(x.std(), 4) if len(x) > 1 else np.nan,
+                          "n": len(x), "tahun": ",".join(str(t) for t in g.loc[x.index, "tahun"])})
+kel = pd.DataFrame(baris)
+kel[kel["dasar"] == "acuan"].drop(columns="dasar").to_csv(D / "hasil_D_komposit_iod.csv", index=False)
+kel[kel["dasar"] == "ambang"].drop(columns="dasar").to_csv(D / "hasil_D_komposit_iod_ambang.csv", index=False)
+kelas = pilihan["acuan"]
 
 print("Selesai:", D / "hasil_D_komposit_spring_neap.csv", D / "hasil_D_komposit_iod.csv")
 print("Kelas IOD dari hasil C:", kelas)

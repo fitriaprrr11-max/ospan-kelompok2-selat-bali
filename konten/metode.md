@@ -2,31 +2,45 @@
 - Domain pengolahan: 113,5–116,0° BT; 7,5–10,5° LS. Domain inti: 114–115,5° BT; 8–10° LS.
 - Periode: 2019–2023 (memuat IOD positif 2019 & 2023, IOD negatif 2022). Waktu dalam UTC.
 
-### Alur pengolahan (skrip di `scripts/`)
-| Skrip | PJ | Isi |
-|---|---|---|
-| 03_harmonik.py | B | QC D1, harmonik UTide, Formzahl |
-| 04_hU3.py | B | U ≈ η√(g/h), peta h/U³, front spring–neap |
-| 05_fase_M2.py | B | Beda fase & amplitudo M2 utara–selatan |
-| 06_ekman.py | C | Tegangan angin, transpor Ekman |
-| 07_termoklin.py | C | Kedalaman D20 dari GLORYS |
-| 08_komposit_iod.py | C | Klasifikasi tahun IOD dari DMI |
-| 09_anomali.py | D | Klimatologi & anomali SST dan log₁₀ klorofil |
-| 10_spektrum.py | D | Spektrum SST, Lomb–Scargle klorofil, partisi varians |
-| 11_komposit.py | D | Komposit spring–neap dan IOD |
-| app_dashboard.py | D | Dashboard ini |
+### Alur pengolahan
+**Unduh dan pra-olah data (A)**, nama skrip sesuai catatan dataset:
+
+| Skrip | Data |
+|---|---|
+| 01_download_D10_dmi.py | D10 indeks DMI |
+| 02_process_D8_batnas.py | D8 batimetri BATNAS |
+| 03_download_process_D7_era5.py | D7 angin ERA5 |
+| 04_download_process_D4_mur.py | D4 SST MUR |
+| 05_download_process_D5_chla.py, 05b_process_D5_chla_daily.py | D5 klorofil-a |
+| 06_download_process_D1_tide.py | D1 pasut Benoa |
+| 07_download_D6_glorys.py | D6 GLORYS |
+| 08_download_process_D2_eot20.py, 08b_download_process_D2_fes2014a.py, 08c_download_process_D2_fes2014_elev.py | D2 pasut model (EOT20, FES2014) |
+
+**Analisis (B, C, D)**, berkas hasil di `data_derived/`:
+
+| PJ | Hasil |
+|---|---|
+| B | `hasil_B_harmonik.csv`, `hasil_B_mixing_hU3.nc`, `hasil_B_spring_neap.csv`, `hasil_B_fase_M2.csv` |
+| C | `hasil_C_ekman.nc`, `hasil_C_termoklin.nc`, `hasil_C_komposit_iod.csv` |
+| D | `hasil_D_*` (anomali, spektrum, varians, zona harian); `scripts/11_komposit.py` (komposit spring–neap dan IOD) |
+| D | `scripts/app_dashboard.py`, `scripts/peta_leaflet.py` (dashboard ini) |
 
 ### Keterbatasan
-- Arus pasut U dihitung dengan pendekatan barotropik orde pertama U ≈ η√(g/h) dari elevasi EOT20 (grid ≈ 0,125°), bukan arus model TPXO9/FES. Kasar di selat yang menyempit.
+- Arus pasut U adalah setengah sumbu panjang elips arus barotropik FES2014 (grid 1/16°), diinterpolasi ke batimetri BATNAS. Bagian selat yang sempit tidak terwakili penuh oleh grid ini, dan B hanya menyimpan h/U³ saat purnama dan perbani (tanpa rata-rata).
 - Piksel klorofil (≈ 4–5 km) lebih besar dari lebar selat bagian utara; titik "utara" adalah sel laut valid terdekat.
 - Klorofil harian L3 banyak celah karena awan; spektrum memakai Lomb–Scargle tanpa mengisi celah.
 - Klimatologi dari 5 tahun saja; komposit IOD hanya beberapa tahun sehingga bersifat indikatif.
-- *(tambahkan)*
+- Sinyal ≈ 14,8 hari pada data satelit harian bisa sebagian semu (aliasing M₂): pengamatan sekali sehari pada jam lintasan yang hampir tetap mencuplik pasut M₂ (12,42 jam) dan menghasilkan periode semu sekitar 14,8 hari, sama dengan siklus purnama–perbani.
+- Klasifikasi IOD 2022: rata-rata DMI Jun–Nov −0,34 °C, sedikit di atas ambang −0,4 °C, tetapi BoM menyatakan peristiwa IOD negatif berlangsung pada 2022. Dashboard memakai kelas acuan (2022 = IOD negatif); hasil dengan 2022 = netral ada di catatan Uji klaim.
+- Garis front di dekat pantai Bali, Nusa Penida, dan Lombok sebagian adalah efek perairan dangkal di tepi grid (h < 20 m), bukan front pasut terbuka.
 
-### Pembagian kerja
-| Anggota | Peran |
+### Kelompok 2
+**Anggota**
+
+| NIM | Nama |
 |---|---|
-| A — (nama) | Data, repositori, reprodusibilitas |
-| B — (nama) | Pasut dan mixing pasut |
-| C — (nama) | Angin, Ekman, termoklin, IOD |
-| D — (nama) | SST, klorofil, spektrum, dashboard, ringkasan awam |
+| 12923036 | Shyabilla Sefti Eldrida |
+| 12923031 | Tasya Nadya Putri |
+| 12923038 | Septi Dwi Saputri |
+| 12923072 | Neng Nabila Salamah |
+| 12923079 | Fitri Apriliani Dwi Astuti |

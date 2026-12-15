@@ -10,6 +10,6 @@ Di bagian sempit, hanya **{var14_utara}%** naik-turun suhu mengikuti irama purna
 
 **Dalam satu bulan, apa yang perlu diperhatikan?** Saat purnama dan bulan mati, klorofil di bagian tengah dan utara selat naik sekitar 10–20%. Pengaruh ini kecil dibanding pengaruh musim, dan tidak terlihat di mulut selatan maupun laut lepas.
 
-**Layak menambah kapal tahun depan?** Tergantung IOD. Pada tahun IOD positif (2019 dan 2023), laut di selatan 1,6 °C lebih dingin dan klorofil di laut lepas dua kali lipat dibanding tahun biasa. Pantau prakiraan IOD dari BMKG sekitar Mei–Juni; tambah kapal hanya jika IOD positif diprakirakan.
+**Layak menambah kapal tahun depan?** Tergantung IOD. Pada tahun IOD positif (2019 dan 2023), laut di mulut selat sekitar 1,9 °C lebih dingin dan klorofil di laut lepas sekitar 2,5 kali lipat dibanding tahun IOD negatif (2022). Pantau prakiraan IOD dari BMKG sekitar Mei–Juni; tambah kapal hanya jika IOD positif diprakirakan.
 
-**Yang belum kami ketahui:** hubungan langsung dengan hasil tangkapan lemuru, karena kami tidak memakai data tangkapan. Data hanya lima tahun tanpa tahun IOD negatif, dan klorofil di bagian utara sering tertutup awan.
+**Yang belum kami ketahui:** hubungan langsung dengan hasil tangkapan lemuru, karena kami tidak memakai data tangkapan. Data hanya lima tahun dengan satu tahun IOD negatif, dan klorofil di bagian utara sering tertutup awan.
