@@ -3,18 +3,28 @@
 - Periode: 2019–2023 (memuat IOD positif 2019 & 2023, IOD negatif 2022). Waktu dalam UTC.
 
 ### Alur pengolahan
-**Unduh dan pra-olah data (A)**, nama skrip sesuai catatan dataset:
+Semua skrip ada di folder `scripts/` repo.
 
-| Skrip | Data |
-|---|---|
-| 01_download_D10_dmi.py | D10 indeks DMI |
-| 02_process_D8_batnas.py | D8 batimetri BATNAS |
-| 03_download_process_D7_era5.py | D7 angin ERA5 |
-| 04_download_process_D4_mur.py | D4 SST MUR |
-| 05_download_process_D5_chla.py, 05b_process_D5_chla_daily.py | D5 klorofil-a |
-| 06_download_process_D1_tide.py | D1 pasut Benoa |
-| 07_download_D6_glorys.py | D6 GLORYS |
-| 08_download_process_D2_eot20.py, 08b_download_process_D2_fes2014a.py, 08c_download_process_D2_fes2014_elev.py | D2 pasut model (EOT20, FES2014) |
+| PJ | Skrip | Isi |
+|---|---|---|
+| A | 01_download_D10_dmi.py | Unduh indeks DMI (D10) |
+| A | 02_process_D8_batnas.py | Gabung dan potong batimetri BATNAS (D8) |
+| A | 05_download_D5_chla.py | Unduh klorofil-a (D5) |
+| A | 06_download_process_D1_tide.py | Unduh dan QC pasut Benoa (D1) |
+| A | 07_download_D6_glorys.py | Unduh GLORYS (D6) |
+| A | 08_download_process_D2_eot20.py | Unduh pasut model EOT20 (D2) |
+| B | 03_harmonik.py | Harmonik UTide, Formzahl |
+| B | 04_hu3.py | Arus FES2014, peta h/U³, front purnama–perbani |
+| B | 05_fase_m2.py | Beda fase dan amplitudo M₂ utara–selatan |
+| B | 12_prediksi_pasut.py | Prediksi pasut Benoa untuk residu |
+| C | common.py | Fungsi bersama skrip C |
+| C | 06_ekman.py | Tegangan angin, transpor Ekman |
+| C | 07_termoklin.py | Kedalaman termoklin D20 dari GLORYS |
+| C | 08_komposit_iod.py | Kelas tahun IOD dari DMI dan komposit C |
+| D | 09_anomali.ipynb | Klimatologi dan anomali SST dan log₁₀ klorofil |
+| D | 10_spektrum.ipynb | Spektrum, Lomb–Scargle, partisi varians |
+| D | 11_komposit.py | Komposit purnama–perbani dan IOD |
+| D | app_dashboard.py, peta_leaflet.py | Dashboard ini |
 
 ### Keterbatasan
 - Arus pasut U adalah setengah sumbu panjang elips arus barotropik FES2014 (grid 1/16°), diinterpolasi ke batimetri BATNAS. Bagian selat yang sempit tidak terwakili penuh oleh grid ini, dan B hanya menyimpan h/U³ saat purnama dan perbani (tanpa rata-rata).
@@ -37,3 +47,4 @@
 | B — Tasya Nadya Putri (12923031) | Pasut dan mixing pasut |
 | C — Septi Dwi Saputri (12923038) | Angin, Ekman, termoklin, IOD |
 | D — Fitri Apriliani Dwi Astuti (12923079) | SST, klorofil, spektrum, dashboard, ringkasan awam |
+| E — Neng Nabila Salamah (12923072) | Analisis dokumen |
