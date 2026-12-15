@@ -357,7 +357,8 @@ def grafik_spektrum(df, variabel, zona_list=None, tinggi=420):
                            showarrow=False, yanchor="bottom")
     fig.update_xaxes(type="log", title="Periode (hari)")
     fig.update_yaxes(type="log", title="Daya spektral")
-    fig.update_layout(height=tinggi, margin=dict(l=10, r=10, t=30, b=10),
+    # ruang atas lebih lega supaya label garis tidak tertimpa toolbar plotly
+    fig.update_layout(height=tinggi, margin=dict(l=10, r=10, t=60, b=10),
                       legend=dict(orientation="h"))
     return fig
 
@@ -1036,7 +1037,14 @@ def panel_6():
 # =============================================================================
 def panel_7():
     kepala("Skenario H8")
-    st.markdown(teks("skenario_H8.md"))
+    # Dosen tidak membagikan skenario H8 untuk Kelompok 2: panel sengaja dikosongkan.
+    # Bila nanti ada skenario, isi konten/skenario_H8.md dan aktifkan _panel_7_pembanding().
+    isi = teks("skenario_H8.md").strip()
+    if isi:
+        st.markdown(isi)
+
+
+def _panel_7_pembanding():
     b, _ = bawaan_dari_data()
     st.markdown("#### Bandingkan kondisi sekarang dengan skenario")
     c1, c2 = st.columns(2)

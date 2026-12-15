@@ -34,13 +34,10 @@
 - Klasifikasi IOD 2022: rata-rata DMI Jun–Nov −0,34 °C, sedikit di atas ambang −0,4 °C, tetapi BoM menyatakan peristiwa IOD negatif berlangsung pada 2022. Dashboard memakai kelas acuan (2022 = IOD negatif); hasil dengan 2022 = netral ada di catatan Uji klaim.
 - Garis front di dekat pantai Bali, Nusa Penida, dan Lombok sebagian adalah efek perairan dangkal di tepi grid (h < 20 m), bukan front pasut terbuka.
 
-### Kelompok 2
-**Anggota**
-
-| NIM | Nama |
+### Pembagian kerja
+| Anggota | Peran |
 |---|---|
-| 12923036 | Shyabilla Sefti Eldrida |
-| 12923031 | Tasya Nadya Putri |
-| 12923038 | Septi Dwi Saputri |
-| 12923072 | Neng Nabila Salamah |
-| 12923079 | Fitri Apriliani Dwi Astuti |
+| A — Shyabilla Sefti Eldrida (12923036) | Data, repositori, reprodusibilitas |
+| B — Tasya Nadya Putri (12923031) | Pasut dan mixing pasut |
+| C — Septi Dwi Saputri (12923038) | Angin, Ekman, termoklin, IOD |
+| D — Fitri Apriliani Dwi Astuti (12923079) | SST, klorofil, spektrum, dashboard, ringkasan awam |
