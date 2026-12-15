@@ -853,7 +853,7 @@ def nilai_data():
             neg = d[d["kelompok"] == "negatif"]["rata2"].mean()
             if np.isfinite(pos) and np.isfinite(neg):
                 out[kode] = (float(pos - neg), "IOD+ (2019, 2023) − IOD− (2022), rata-rata Jun–Nov "
-                             "semua zona. 2022 memakai kelas acuan BoM; menurut ambang DMI C, 2022 netral")
+                             "semua zona. 2022 memakai kelas acuan BoM (2022); menurut ambang DMI C, 2022 netral")
             elif np.isfinite(pos):
                 net = d[d["kelompok"] == "netral"]["rata2"].mean()
                 if np.isfinite(net):
