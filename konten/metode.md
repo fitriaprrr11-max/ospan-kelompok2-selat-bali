@@ -16,16 +16,6 @@
 | 07_download_D6_glorys.py | D6 GLORYS |
 | 08_download_process_D2_eot20.py, 08b_download_process_D2_fes2014a.py, 08c_download_process_D2_fes2014_elev.py | D2 pasut model (EOT20, FES2014) |
 
-**Analisis (B, C, D)**, berkas hasil di `data_derived/`:
-
-| PJ | Hasil |
-|---|---|
-| B | `hasil_B_harmonik.csv`, `hasil_B_mixing_hU3.nc`, `hasil_B_spring_neap.csv`, `hasil_B_fase_M2.csv` |
-| B | `scripts/12_prediksi_pasut.py` → `hasil_B_prediksi_pasut.csv` (prediksi UTide Benoa untuk residu; 68 konstituen, menjelaskan 94,6% varians, residu sb ≈ 5 cm) |
-| C | `hasil_C_ekman.nc`, `hasil_C_termoklin.nc`, `hasil_C_komposit_iod.csv` |
-| D | `hasil_D_*` (anomali, spektrum, varians, zona harian); `scripts/11_komposit.py` (komposit spring–neap dan IOD) |
-| D | `scripts/app_dashboard.py`, `scripts/peta_leaflet.py` (dashboard ini) |
-
 ### Keterbatasan
 - Arus pasut U adalah setengah sumbu panjang elips arus barotropik FES2014 (grid 1/16°), diinterpolasi ke batimetri BATNAS. Bagian selat yang sempit tidak terwakili penuh oleh grid ini, dan B hanya menyimpan h/U³ saat purnama dan perbani (tanpa rata-rata).
 - Piksel klorofil (≈ 4–5 km) lebih besar dari lebar selat bagian utara; titik "utara" adalah sel laut valid terdekat.

@@ -6,7 +6,6 @@ repo/
 ├── requirements.txt
 ├── scripts/
 │   ├── app_dashboard.py        ← dashboard
-│   ├── buat_data_contoh.py     ← data sintetis untuk uji tampilan (hapus sebelum H14)
 │   └── 03_…11_*.py             ← skrip olah B, C, D
 ├── data_derived/               ← berkas hasil kecil (< 50 MB per berkas)
 └── konten/                     ← teks yang ditulis tim (ringkasan, klaim, metode, prediksi H3)
@@ -15,10 +14,8 @@ repo/
 ## Menjalankan
 ```bash
 pip install -r requirements.txt
-python scripts/buat_data_contoh.py      # opsional: data sintetis ke data_contoh/
 streamlit run scripts/app_dashboard.py  # jalankan dari root repo
 ```
-Centang "Pakai DATA CONTOH" di sidebar untuk melihat tampilan dengan data sintetis.
 
 ## Online (tanpa login): Streamlit Community Cloud
 1. Repo harus publik dan berisi `requirements.txt` di root.
